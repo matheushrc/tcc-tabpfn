@@ -61,13 +61,14 @@ Gerado por `scripts/docs_sumario.py`; não edite à mão. Leia o trecho com Read
 
 ## docs/dados/dataset-brasil.md — Dataset do Brasil
 
-- `1-75` Dataset do Brasil
+- `1-104` Dataset do Brasil
   - `5-24` Conteúdo
   - `26-31` O que os rótulos informam
   - `33-41` Dados espectrais de satélite em tabela
   - `43-57` Bibliotecas espectrais
-  - `59-65` Lacunas
-  - `67-75` Qualidade
+  - `59-84` Campos para o treino
+  - `86-94` Lacunas
+  - `96-104` Qualidade
 
 ## docs/dados/fontes-brasil.md — Datasets brasileiros de áreas de exploração mineral
 
@@ -90,7 +91,7 @@ Gerado por `scripts/docs_sumario.py`; não edite à mão. Leia o trecho com Read
 
 ## docs/decisoes-historico.md — Histórico das decisões do TCC
 
-- `1-89` Histórico das decisões do TCC
+- `1-92` Histórico das decisões do TCC
 
 ## docs/decisoes-projeto.md — Registro de decisões, ideias e pendências do TCC
 

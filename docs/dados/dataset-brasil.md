@@ -43,7 +43,7 @@ Valores ilustrativos. A elevação, a unidade geológica e os teores geoquímico
 ## Bibliotecas espectrais
 
 Em uso (D03): a USGS Spectral Library 7 já reamostrada pelo USGS para as 13 bandas do Sentinel-2 (`s07SNTL2`), com as funções de resposta espectral de cada banda. Serve para:
-- escolher bandas e índices espectrais (seção 4.2);
+- escolher bandas e índices espectrais (seção de construção do conjunto de dados brasileiro da metodologia);
 - interpretar a ablação (D22);
 - discutir os limites do sensor, comparando a curva de laboratório com a versão em 13 bandas.
 
@@ -56,12 +56,41 @@ Nenhuma biblioteca tem localidades brasileiras.
 
 Um modelo treinado com espectros de laboratório reamostrados não equivale a um treinado com observações de satélite. Medições do mesmo espécime em instrumentos ou granulometrias diferentes devem ficar no mesmo grupo na avaliação.
 
+## Campos para o treino
+
+Levantamento da IA em 27 de novembro de 2026 sobre os arquivos de `datasets/brasil/`. É apoio às pendências 2 e 3 de `docs/decisoes-projeto.md`, não decisão do autor.
+
+| Base | Campos prováveis | Com cautela | Fora do treino |
+| --- | --- | --- | --- |
+| ANM | `SUBS` (rótulo), `FASE` (confirmação, 15 valores), `USO` (filtro; 27 valores, "Construção civil" em 68.318 processos) | — | `AREA_HA`, `ANO`, `ULT_EVENTO`, `NOME`: administrativos, podem vazar o rótulo |
+| Geoquímica (solo e sedimento) | Fe, Mn, Cu, Pb, Zn, Ni, Co, Cr, V, Al, Ce, La, Y, Th, U, Nb, Sc, Ba, Sr, Rb, Ga e Mo: preenchidos em quase 100% e com poucos valores no limite de detecção | Li, Ti, P, Zr, As e Sb (20% a 66% no menor valor no sedimento); Ca, Mg, K e Na | Au (99% no menor valor no sedimento), Pt, Re, Pd, Ta, Ge e Te (81% a 98%); granulometria do sedimento (`argila_pct`, `areia_pct`), preenchida em menos da metade |
+| Geologia 1:1.000.000 | `ERA_MIN`/`ERA_MAX` (10 valores), `IDADE_MIN`/`IDADE_MAX` (numéricos, em Ma) | `LITOTIPOS` (520 termos, como colunas de presença dos mais frequentes) | `SIGLA` (2.331 valores, quase um identificador do local); `AMBIENTE_TECTONICO` (34% preenchido) |
+| Ocorrências do SGB | `SUBSTANCIA_MINERAL` com `IMPORTANCIA` "Principal" (36.181) | `STATUS_ECONOMICO` (mina 7.479, garimpo 5.010, indeterminado 14.906) | — |
+
+O menor valor positivo de cada elemento foi tomado como provável limite de detecção; o arquivo não marca os valores censurados. `METODO_GEOPOSICIONAMENTO` mostra que 13.843 ocorrências foram posicionadas em carta 1:250.000 e 14.083 por GPS.
+
+Bandas, pela mediana dos espectros da USGS reamostrados para o Sentinel-2:
+
+| Bandas | Feição | Minerais |
+| --- | --- | --- |
+| B2, B3, B4 | Reflectância sobe do azul ao vermelho; no cobre, cai no vermelho | Hematita, goethita, jarosita; malaquita, crisocola |
+| B8, B8A | Lado da absorção do ferro perto de 0,9 µm | Goethita |
+| B5, B6, B7 | Queda em B6 entre B5 e B7 | Monazita, bastnaesita (terras raras) |
+| B11, B12 | Queda de B11 para B12 (Al-OH) | Caulinita, montmorilonita, alunita, muscovita, lepidolita |
+| Todas | Reflectância perto de 0,06 e quase plana | Pirita, cassiterita, ilmenita, pirolusita |
+
+As bandas B1, B9 e B10 têm 60 m e ficam como candidatas fracas. Os espectros são de minerais puros em laboratório; misturas, solo e vegetação reduzem as feições na imagem.
+
+Leitura da IA (27 de novembro de 2026), sem decisão do autor: índices candidatos são B4/B2 (óxidos de ferro), B11/B12 (argilas e micas, Al-OH) e a queda de B6 em relação a B5 e B7 (terras raras).
+
 ## Lacunas
 
 | Lacuna | Situação |
 | --- | --- |
 | Reflectância Sentinel-2 (L2A, B2–B12) | Não obtida. Dado público (Copernicus Data Space ou Google Earth Engine). |
 | Lineamentos geofísicos | Sem camada nacional equivalente. A aerogeofísica do SGB está em <https://geoportal.sgb.gov.br/server/rest/services/geofisica/aerogeofisica/MapServer>, em rasters por projeto. |
+| Posição das ocorrências | Parte das ocorrências foi posicionada em carta 1:250.000 (levantamento da IA, 27 de novembro de 2026; contagens em Campos para o treino); o critério de posição na validação depende de decisão do autor. |
+| Teor de ouro | 99% dos valores no sedimento ficam no menor valor positivo (levantamento da IA, 27 de novembro de 2026; ver Campos para o treino); o uso como atributo ou alvo depende de decisão do autor (D09, pendência 2). |
 | Validação de lítio e terras raras | Como substância principal, as ocorrências do SGB têm só 34 de lítio e 14 de terras raras. |
 
 ## Qualidade
