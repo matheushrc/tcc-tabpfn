@@ -1310,12 +1310,12 @@
 \renewcommand\section{\@startsection{section}{1}{\z@}%
 %                                   {4ex \@plus 1ex \@minus .2ex}%
                                    {3.5ex \@plus 1ex \@minus .2ex}%
-                                   {5.2ex \@plus.2ex}%
+                                   {3.5ex \@plus.2ex}% Mesmo espaço antes e depois do título (NBR 14724).%
                                    {\normalfont\bfseries}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
 %                                    {4ex \@plus 1ex \@minus .2ex}%
                                      {3.5ex \@plus 1ex \@minus .2ex}%
-                                     {5.2ex \@plus.2ex}%
+                                     {3.5ex \@plus.2ex}% Mesmo espaço antes e depois do título (NBR 14724).%
                                      {\normalfont\normalsize}}
 \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
                                      {3.25ex \@plus 1ex \@minus .2ex}%
