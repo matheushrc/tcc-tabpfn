@@ -20,9 +20,9 @@ Os autores utilizaram imagens Sentinel-2 de março a outubro de 2025, combinadas
 
 O método _recursive feature elimination_ (RFE), que remove iterativamente os atributos menos importantes para o modelo, reduziu o conjunto para 44 atributos, e o TabPFN foi comparado com _Random Forest_, XGBoost e CatBoost nos mesmos dados. O TabPFN obteve acurácia global de 96,27%, contra 92,42% do XGBoost, 91,61% do CatBoost e 89,28% do _Random Forest_. Ao reduzir o treinamento para 10% das amostras, em 20 repetições, a acurácia média do TabPFN caiu para 82,89%, enquanto a dos demais modelos ficou entre 71,90% e 76,50%.
 
-Os autores também testaram a influência da proximidade espacial e das coordenadas. Na validação com _buffers_, que exclui da avaliação as amostras situadas a menos de 50, 100 e 300 m de alguma amostra de treinamento, a acurácia global permaneceu entre 95,77% e 96,21%. Sem as coordenadas, ela caiu para 93,82%. Os autores reconhecem que as coordenadas podem reduzir a transferência do modelo para outras regiões e que o estudo, limitado a um ano e a uma área, não demonstra essa transferência.
+Os autores também testaram a influência da proximidade espacial e das coordenadas. Na validação com _buffers_, que exclui da avaliação as amostras situadas a menos de 50, 100 e 300 m de alguma amostra de treinamento, a acurácia global permaneceu entre 95,77% e 96,21%. Sem as coordenadas, ela caiu para 93,82%, e os autores reconhecem que as coordenadas podem reduzir a transferência do modelo para outras regiões e que o estudo, limitado a um ano e a uma área, não demonstra essa transferência.
 
-Assim como este trabalho, o estudo aplica o TabPFN a dados espectrais do Sentinel-2 organizados por pixel e o compara com modelos convencionais. Diferentemente dele, que classifica culturas agrícolas e testa o modelo na mesma área, este trabalho preverá ocorrências minerais, predirá a composição química e testará o modelo em regiões não usadas no ajuste.
+O estudo se aproxima deste trabalho por aplicar o TabPFN a dados espectrais do Sentinel-2 organizados por pixel e compará-lo com modelos convencionais, mas classifica culturas agrícolas; aqui, serão previstas ocorrências minerais e a composição química, com teste em regiões não usadas no ajuste.
 
 ## 3.3 PREDIÇÃO GEOQUÍMICA A PARTIR DE TESTEMUNHOS DE SONDAGEM
 
@@ -34,7 +34,7 @@ Os teores não foram previstos como valores contínuos. Para cada elemento, os a
 
 Os autores também treinaram o modelo com dados do Cráton Gawler e o aplicaram ao Cráton Yilgarn. Como essa aplicação foi feita sem registros geoquímicos do Yilgarn, as previsões foram comparadas com as de outro modelo, treinado com toda a Austrália, e não com análises independentes. As semelhanças acima de 90%, exceto para o ouro de menor teor, indicam concordância entre modelos, e não acurácia na nova região.
 
-Assim como este trabalho, o estudo prevê a composição química a partir de dados espectrais e discute a transferência entre regiões. Diferentemente dele, que usou espectros de testemunhos de subsuperfície, este trabalho utilizará dados de satélite, que registram a superfície, e avaliará o TabPFN.
+Como este trabalho, o estudo prevê a composição química a partir de dados espectrais e discute a transferência entre regiões; ele, porém, usou espectros de testemunhos de subsuperfície, enquanto aqui serão usados dados de satélite, que registram a superfície, para avaliar o TabPFN.
 
 ## 3.4 INTEGRAÇÃO DE DADOS ORBITAIS E GEOQUÍMICOS EM REJEITOS DE MINERAÇÃO
 
@@ -44,7 +44,7 @@ Os autores analisaram imagens dos satélites Landsat-8 e Sentinel-2 e utilizaram
 
 Entre os algoritmos avaliados, AdaBoost apresentou os melhores resultados, com R² de 0,917 e erro percentual absoluto médio de 2,7%. Os modelos permitiram gerar mapas de concentração de ouro com resolução espacial de 10 metros. Os autores destacam que a confiabilidade das previsões depende da semelhança entre os materiais presentes na área de aplicação e aqueles representados nos dados de treinamento.
 
-Assim como este trabalho, o estudo associa dados espectrais de satélite a análises geoquímicas para predizer teores. Diferentemente dele, que comparou algoritmos para estimar ouro em uma única instalação de rejeitos, este trabalho avaliará o TabPFN na previsão de ocorrências minerais e na predição de diversos elementos e óxidos em diferentes regiões.
+O estudo também associa dados espectrais de satélite a análises geoquímicas para predizer teores, mas compara algoritmos para estimar ouro em uma única instalação de rejeitos; este trabalho avaliará o TabPFN para diversas substâncias, elementos e óxidos em diferentes regiões.
 
 ## 3.5 TABPFN E COMPOSIÇÕES DE SOLO EXPOSTO DO SENTINEL-2
 
@@ -54,9 +54,9 @@ Foram coletadas 174 amostras superficiais de solo, de 0 a 20 cm de profundidade,
 
 O TabPFN foi comparado a uma CNN e ao XGBoost em 100 iterações de _bootstrap_, com validação nas amostras não sorteadas, utilizando o R² e o RMSE. Com a composição P50, o TabPFN obteve R² médio de 0,78 e RMSE de 1,90 g/kg, superior à CNN (R² de 0,74) e ao XGBoost (R² de 0,72). Com a composição P90, todos os modelos tiveram desempenho um pouco menor.
 
-Os autores reconhecem que a extensão da área e o número de amostras limitam a transferência do modelo para outras regiões e que o NDVI não separa o solo exposto dos resíduos de culturas. A avaliação reamostrou amostras de uma mesma região, sem teste em uma região externa.
+Os autores reconhecem que a extensão da área e o número de amostras limitam a transferência do modelo para outras regiões e que o NDVI não separa o solo exposto dos resíduos de culturas.
 
-Assim como este trabalho, o estudo aplica o TabPFN a dados do Sentinel-2 e controla a cobertura vegetal da superfície observada. Diferentemente dele, que prevê carbono orgânico do solo com apoio de variáveis climáticas e topográficas, este trabalho predirá teores de elementos e óxidos e ocorrências minerais a partir dos dados espectrais, com o relevo apenas como atributo opcional.
+Como neste trabalho, o estudo aplica o TabPFN a dados do Sentinel-2 e controla a cobertura vegetal da superfície observada. Ele, porém, prevê carbono orgânico do solo com apoio de variáveis climáticas e topográficas, enquanto este trabalho predirá teores de elementos e óxidos e ocorrências minerais a partir dos dados espectrais, com o relevo apenas como atributo opcional.
 
 ## 3.6 TABPFN EM BIBLIOTECAS ESPECTRAIS DE SOLO
 
@@ -66,7 +66,7 @@ Os autores compararam o TabPFN 2.5 com regressão linear, regressão por mínimo
 
 As principais limitações foram o custo de inferência e a avaliação com partições aleatórias de amostras provenientes da mesma população, que não demonstra generalização para novas regiões ou instrumentos. A OSSL reúne dados harmonizados de diferentes laboratórios, mas o estudo não testa se a diversidade de sensores, isoladamente, melhora a predição.
 
-Assim como este trabalho, o estudo avalia o TabPFN na predição de propriedades a partir de dados espectrais e compara-o com outros MLAs. Diferentemente dele, que usa espectros de laboratório com partições aleatórias, este trabalho utilizará dados de satélite e avaliará a generalização em regiões reservadas para teste.
+O estudo também avalia o TabPFN na predição de propriedades a partir de dados espectrais e o compara com outros MLAs, mas usa espectros de laboratório; este trabalho utilizará dados de satélite e regiões reservadas para teste.
 
 ## 3.7 TABPFN EM ESPECTROS MIR DE SOLO COM VALIDAÇÃO EXTERNA
 
@@ -76,4 +76,4 @@ O TabPFN foi aplicado com as configurações padrão, recebendo os exemplos de t
 
 Na predição do carbono total, o TabPFN reduziu o RMSE, em média, em 74% em relação ao PLSR e em 39% em relação ao Cubist. Com o conjunto da Flórida, de tamanho médio e espectralmente distinto do Texas, obteve R² de 0,92 no teste interno, contra 0,35 do Cubist. Na validação externa, com o maior conjunto de treinamento, alcançou R² de 0,97, contra 0,91 do Cubist e 0,92 da CNN; com os conjuntos pequenos, porém, o Cubist foi superior. Nenhum modelo previu adequadamente o fósforo. Os autores reconhecem que os espectros australianos eram semelhantes aos norte-americanos, exigindo uma generalização apenas moderada, e que o pré-treinamento não dispensa dados de treinamento representativos.
 
-Assim como este trabalho, o estudo avalia o TabPFN em uma região que não participou do treinamento. Diferentemente dele, que usa espectros MIR de laboratório para propriedades do solo, este trabalho utilizará dados de satélite para prever ocorrências minerais e teores químicos, avaliando-o em blocos espaciais do Brasil não utilizados no ajuste.
+Como neste trabalho, a avaliação usa uma região que não participou do treinamento; os dados, porém, são espectros MIR de laboratório para propriedades do solo, enquanto aqui serão usados dados de satélite para prever ocorrências minerais e teores químicos, com teste em blocos espaciais do Brasil não utilizados no ajuste.
